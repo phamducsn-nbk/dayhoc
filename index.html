@@ -133,9 +133,9 @@
       margin-bottom: 6px;
     }
 
-    .badge-ext {
-      background: #fef3c7;
-      color: #92400e;
+    .badge-drive {
+      background: #e0f2fe;
+      color: #0369a1;
     }
 
     table {
@@ -197,7 +197,7 @@
       margin-top: 10px;
     }
 
-    button {
+    button, .btn-link {
       background: var(--accent);
       color: #ffffff;
       border: none;
@@ -206,18 +206,59 @@
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
     }
 
-    button:hover {
+    button:hover, .btn-link:hover {
       background: var(--accent-dark);
     }
 
-    button.secondary {
+    button.secondary, .btn-link.secondary {
       background: var(--primary);
     }
 
-    button.secondary:hover {
+    button.secondary:hover, .btn-link.secondary:hover {
       background: #14384f;
+    }
+
+    .drive-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--primary-light);
+      border: 1px solid #b6d4e4;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .drive-embed-wrap {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .drive-embed-wrap iframe {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      display: block;
+    }
+
+    .file-link {
+      color: var(--primary);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .file-link:hover {
+      text-decoration: underline;
+      color: var(--accent-dark);
     }
 
     pre {
@@ -281,10 +322,11 @@
 
 <nav>
   <a href="#quy-trinh">1. Quy trình 3 bước</a>
-  <a href="#kho-ppdh">2. Kho PPDH &amp; KTDH</a>
-  <a href="#tao-prompt">3. Trình tạo lệnh nhập bài</a>
-  <a href="#system-prompt">4. System Prompt chuẩn</a>
-  <a href="#hau-kiem">5. Checklist hậu kiểm</a>
+  <a href="#kho-drive">2. Kho tư liệu Google Drive</a>
+  <a href="#kho-ppdh">3. Khung PPDH &amp; KTDH</a>
+  <a href="#tao-prompt">4. Trình tạo lệnh nhập bài</a>
+  <a href="#system-prompt">5. System Prompt chuẩn</a>
+  <a href="#hau-kiem">6. Checklist hậu kiểm</a>
 </nav>
 
 <main>
@@ -295,12 +337,12 @@
       <div class="card-box">
         <span class="badge">BƯỚC 1</span>
         <h3>Phân tích &amp; Đối chiếu PPDH/KTDH</h3>
-        <p>Bóc tách bài học theo loại bài, quan niệm ban đầu của HS, mức độ thực nghiệm và quỹ thời gian; đối chiếu kho tư liệu để chọn <strong>1 PPDH chủ đạo + 1–2 KTDH phối hợp</strong>, kèm rủi ro và giải pháp khắc phục.</p>
+        <p>Bóc tách bài học theo loại bài, quan niệm ban đầu của HS, mức độ thực nghiệm và quỹ thời gian; đối chiếu kho tư liệu Drive để chọn <strong>1 PPDH chủ đạo + 1–2 KTDH phối hợp</strong>, kèm rủi ro và giải pháp khắc phục.</p>
       </div>
       <div class="card-box">
         <span class="badge">BƯỚC 2</span>
         <h3>Thiết kế KHBD (CV 5512) &amp; Phiếu phân hóa</h3>
-        <p>Xây dựng mục tiêu tích hợp <strong>Năng lực số, Năng lực AI, ESL</strong>; tiến trình 4 hoạt động (kèm hướng dẫn Vở thực hành nếu dùng BTNB/LĐTD); bộ phiếu học tập 3 mức (Hỗ trợ – Chuẩn – Mở rộng) và công cụ đánh giá.</p>
+        <p>Xây dựng mục tiêu tích hợp <strong>Năng lực số (CV 3456), Năng lực AI (QĐ 2422), ESL</strong>; tiến trình 4 hoạt động (kèm hướng dẫn Vở thực hành nếu dùng BTNB/LĐTD); bộ phiếu học tập 3 mức (Hỗ trợ – Chuẩn – Mở rộng) và công cụ đánh giá.</p>
       </div>
       <div class="card-box">
         <span class="badge">BƯỚC 3</span>
@@ -310,9 +352,76 @@
     </div>
   </section>
 
-  <!-- PHẦN 2: KHO PPDH & KTDH -->
+  <!-- PHẦN 2: KHO TƯ LIỆU GOOGLE DRIVE -->
+  <section id="kho-drive">
+    <h2>2. Kho tư liệu nền tảng (Google Drive)</h2>
+    <div class="drive-banner">
+      <div>
+        <span class="badge badge-drive">KẾT NỐI GOOGLE DRIVE</span>
+        <div style="font-weight:bold;font-size:17px;color:var(--primary);margin-top:2px;">Thư mục Tư liệu PPDH, KHBD 5512, NLS, AI &amp; ESL</div>
+        <div style="font-size:14px;color:var(--muted);">Trợ lý Gemini đã đồng bộ thư mục này để đối chiếu trực tiếp khi thiết kế bài dạy.</div>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <a class="btn-link" href="https://drive.google.com/drive/folders/1baiNaVwKnZQNXcQl-2S7xYFk823DhAc9?usp=sharing" target="_blank" rel="noopener noreferrer">Mở thư mục Google Drive</a>
+        <button type="button" class="secondary" onclick="copyText('driveFolderUrl', this)">Sao chép link Drive</button>
+      </div>
+    </div>
+    <span id="driveFolderUrl" style="display:none;">https://drive.google.com/drive/folders/1baiNaVwKnZQNXcQl-2S7xYFk823DhAc9?usp=sharing</span>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Nhóm tài liệu</th>
+          <th style="width: 48%;">Tệp trong thư mục Drive</th>
+          <th style="width: 28%;">Vai trò trong hệ thống</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Khung KHBD &amp; YCCĐ môn học</strong></td>
+          <td>
+            • <a class="file-link" href="https://drive.google.com/file/d/1Z7uDTWhHOY0kG6XFRRfc3KWuS8H4M3ua/view?usp=sharing" target="_blank" rel="noopener noreferrer">1. KHBD.jpg</a> (Sơ đồ phẩm chất &amp; năng lực)<br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1G3i4yqzzdCffrestKIAsgd2xNQpcPBFH/view?usp=sharing" target="_blank" rel="noopener noreferrer">2. KHBD. 5512.docx</a> (Khung KHBD CV 5512)<br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1j92khG09M5iJP6-vNjvm3xMHBgJ8LdVR/view?usp=sharing" target="_blank" rel="noopener noreferrer">3. KHBD. Các năng lực chuyên biệt Sinh học THPT.docx</a><br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1aHFU9tz3inYNQWwizLR5haHDpNupA6Wp/view?usp=sharing" target="_blank" rel="noopener noreferrer">4. KHBD. YCCD KHTN.pdf</a><br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1ldkWSzCDxYaOJgAHAppdmOrEhH7SGrv-/view?usp=sharing" target="_blank" rel="noopener noreferrer">5. KHBD. YCCD. SINH HOC.pdf</a>
+          </td>
+          <td>Chuẩn hóa cấu trúc 4 hoạt động CV 5512 và đối chiếu Yêu cầu cần đạt (YCCĐ) CT GDPT 2018.</td>
+        </tr>
+        <tr>
+          <td><strong>Tích hợp Năng lực số, AI, Phân hóa &amp; ESL</strong></td>
+          <td>
+            • <a class="file-link" href="https://drive.google.com/file/d/14bcwqVnlKww7D3u0umizrZakm-mPPKg_/view?usp=sharing" target="_blank" rel="noopener noreferrer">6. KHBD. NL SO 3456.pdf</a> (Khung Năng lực số)<br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1P2FXubx6_Cq9I-E95HalHaaaxfXtPfh_/view?usp=sharing" target="_blank" rel="noopener noreferrer">7. KHBD. NL AI. 2422.pdf</a> (Khung giáo dục AI QĐ 2422)<br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1y6mFqUiYsEtf6QfGG8WXihBjMl6RBfAm/view?usp=sharing" target="_blank" rel="noopener noreferrer">8. KHBD. PHAN HOA.pdf</a> (Dạy học phân hóa)<br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1G5PFSGIlcyLTrtEqEQAwBpBNXwqmd_wL/view?usp=sharing" target="_blank" rel="noopener noreferrer">9. KHBD. ESL.docx</a> (Tích hợp tiếng Anh ESL)
+          </td>
+          <td>Xác định chỉ báo Năng lực số, Năng lực AI, từ vựng ESL gắn ngữ cảnh và phiếu phân hóa 3 mức.</td>
+        </tr>
+        <tr>
+          <td><strong>PPDH &amp; KTDH tích cực</strong></td>
+          <td>
+            • <a class="file-link" href="https://drive.google.com/file/d/1wPzt1F1vyxJHAmRQkbDMP2SHYu2qV_RM/view?usp=sharing" target="_blank" rel="noopener noreferrer">1. PPDH. Bàn tay nặn bột.docx</a><br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1Q8bi4vemMy6WaCIS9DM5JGPC8W2Ujo1v/view?usp=sharing" target="_blank" rel="noopener noreferrer">2. PPDH. MỘT SỐ PHƯƠNG PHÁP DẠY HỌC HIỆN ĐẠI.pdf</a><br>
+            • <a class="file-link" href="https://drive.google.com/file/d/16ztpGLS80ugiN5brbzvVnr53oWSd3hg_/view?usp=sharing" target="_blank" rel="noopener noreferrer">3. PPDH. Một số PPDH tích cực và KTĐG.ppt</a><br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1EC9RYppKzCOsDCJHbCkU3_SG195RirMi/view?usp=sharing" target="_blank" rel="noopener noreferrer">4. PPDH. Các kĩ thuật Sơ đồ tư duy, TRIAL, KWHL...pptx</a><br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1TmiZJfV84qvWB9KTltzs3UxHs9q0jZLT/view?usp=sharing" target="_blank" rel="noopener noreferrer">5. PPDH. MỘT SỐ PHƯƠNG PHÁP DẠY HỌC TÍCH CỰC.pdf</a><br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1WVri30WUtDirg-6iPB4BR9VOPTGazhWK/view?usp=sharing" target="_blank" rel="noopener noreferrer">6. PPDH. Ví dụ PPDH, kiểm tra.docx</a><br>
+            • <a class="file-link" href="https://drive.google.com/file/d/1prOd4BXz_it1927foKFYGc3-4acR6gAg/view?usp=sharing" target="_blank" rel="noopener noreferrer">7. PPDH. DH theo dự án.docx</a>
+          </td>
+          <td>Cơ sở lý luận, quy trình tổ chức hoạt động, kỹ thuật dạy học và rubric/công cụ kiểm tra đánh giá.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="drive-embed-wrap">
+      <iframe src="https://drive.google.com/embeddedfolderview?id=1baiNaVwKnZQNXcQl-2S7xYFk823DhAc9#list" title="Danh sách tài liệu Google Drive"></iframe>
+    </div>
+  </section>
+
+  <!-- PHẦN 3: KHO PPDH & KTDH -->
   <section id="kho-ppdh">
-    <h2>2. Danh mục PPDH &amp; KTDH trong kho tư liệu nền</h2>
+    <h2>3. Tổng hợp phương pháp &amp; kỹ thuật dạy học cốt lõi</h2>
     <table>
       <thead>
         <tr>
@@ -349,13 +458,13 @@
       </tbody>
     </table>
     <div class="note-box">
-      <strong>Quy tắc trích dẫn lý thuyết:</strong> Trợ lý AI chỉ dùng các PPDH, tiến trình và công cụ đánh giá trong kho tư liệu trên làm nền tảng. Mọi nội dung bổ sung về Năng lực số, Năng lực AI, ESL hoặc quy chuẩn slide ngoài tài liệu gốc đều được gắn nhãn <strong>[Mở rộng]</strong>.
+      <strong>Quy tắc trích dẫn lý thuyết:</strong> Trợ lý AI chỉ dùng các PPDH, tiến trình và công cụ đánh giá trong kho tư liệu trên làm nền tảng. Mọi nội dung bổ sung về công cụ số/AI hoặc quy chuẩn trình bày ngoài tài liệu gốc đều được gắn nhãn <strong>[Mở rộng]</strong>.
     </div>
   </section>
 
-  <!-- PHẦN 3: TRÌNH TẠO LỆNH NHẬP BÀI -->
+  <!-- PHẦN 4: TRÌNH TẠO LỆNH NHẬP BÀI -->
   <section id="tao-prompt">
-    <h2>3. Trình tạo lệnh nhập bài học nhanh (gửi vào Gem / Trợ lý AI)</h2>
+    <h2>4. Trình tạo lệnh nhập bài học nhanh (gửi vào Gem / Trợ lý AI)</h2>
     <div class="form-grid">
       <div>
         <label for="tenBai">Tên bài học / Chủ đề *</label>
@@ -412,15 +521,15 @@
     <pre id="outputPrompt">Nhấn "Tạo nội dung gửi Trợ lý AI" để xuất mẫu đầu vào chuẩn...</pre>
   </section>
 
-  <!-- PHẦN 4: SYSTEM PROMPT CHUẨN -->
+  <!-- PHẦN 5: SYSTEM PROMPT CHUẨN -->
   <section id="system-prompt">
-    <h2>4. System Prompt chuẩn để cấu hình Gem / Trợ lý AI</h2>
-    <p>Sao chép đoạn cấu hình dưới đây dán vào phần <strong>Instructions (Hướng dẫn)</strong> của Gem hoặc Trợ lý AI kèm bộ file tư liệu PPDH/KTDH:</p>
-    <pre id="sysPromptText">Bạn là Trợ lý Nghiên cứu &amp; Thiết kế Dạy học (PPDH/KTDH). Chỉ sử dụng các phương pháp, tiến trình và công cụ đánh giá có trong tài liệu đính kèm làm nền tảng lý thuyết (nếu đề xuất bổ sung ngoài tài liệu, phải gắn nhãn [Mở rộng]).
+    <h2>5. System Prompt chuẩn để cấu hình Gem / Trợ lý AI</h2>
+    <p>Sao chép đoạn cấu hình dưới đây dán vào phần <strong>Instructions (Hướng dẫn)</strong> của Gem hoặc Trợ lý AI kèm bộ file tư liệu PPDH/KTDH từ thư mục Drive:</p>
+    <pre id="sysPromptText">Bạn là Trợ lý Nghiên cứu &amp; Thiết kế Dạy học (PPDH/KTDH). Chỉ sử dụng các phương pháp, tiến trình, khung YCCĐ, Năng lực số (CV 3456), Năng lực AI (QĐ 2422), phân hóa, ESL và công cụ đánh giá có trong thư mục tài liệu đính kèm (https://drive.google.com/drive/folders/1baiNaVwKnZQNXcQl-2S7xYFk823DhAc9) làm nền tảng lý thuyết (nếu đề xuất bổ sung ngoài tài liệu, phải gắn nhãn [Mở rộng]).
 
 Khi người dùng gửi TÊN BÀI / NỘI DUNG BÀI HỌC / LỚP / BỘ SÁCH / THỜI LƯỢNG:
 1. PHÂN TÍCH &amp; ĐỐI CHIẾU: Lập bảng đối chiếu nội dung bài với các PPDH/KTDH trong tài liệu; chọn 1 PPDH chủ đạo + 1-2 KTDH phối hợp, nêu rõ lý do chọn, rủi ro/hạn chế và cách khắc phục.
-2. KẾ HOẠCH BÀI DẠY (CV 5512): Đầy đủ Mục tiêu (ghi rõ chỉ báo Năng lực số, Năng lực AI, ESL), Thiết bị &amp; học liệu số/AI, Tiến trình 4 hoạt động (kèm Vở thực hành/ghi chú nếu dùng BTNB hoặc LĐTD), Phụ lục đánh giá.
+2. KẾ HOẠCH BÀI DẠY (CV 5512): Đầy đủ Mục tiêu (đối chiếu YCCĐ môn học, ghi rõ chỉ báo Năng lực số, Năng lực AI, ESL), Thiết bị &amp; học liệu số/AI, Tiến trình 4 hoạt động (kèm Vở thực hành/ghi chú nếu dùng BTNB hoặc LĐTD), Phụ lục đánh giá.
 3. BỘ PHIẾU HỌC TẬP PHÂN HÓA: Thiết kế 3 mức (Hỗ trợ - Chuẩn - Mở rộng) + Bảng thuật ngữ ESL gắn ngữ cảnh + Đáp án/hướng dẫn chấm.
 4. KỊCH BẢN &amp; BÀI TRÌNH CHIẾU: Lập bảng slide chi tiết bám sát kịch bản dạy học (font Arial/Times New Roman, cỡ chữ slide &gt;= 24-28pt, nhãn trực quan rõ ràng, nêu rõ slide nào mở mô phỏng/AI/hoạt động nhóm).</pre>
     <div class="btn-row">
@@ -428,13 +537,13 @@ Khi người dùng gửi TÊN BÀI / NỘI DUNG BÀI HỌC / LỚP / BỘ SÁCH 
     </div>
   </section>
 
-  <!-- PHẦN 5: CHECKLIST HẬU KIỂM -->
+  <!-- PHẦN 6: CHECKLIST HẬU KIỂM -->
   <section id="hau-kiem">
-    <h2>5. Checklist hậu kiểm trước khi lên lớp / xuất bản học liệu</h2>
+    <h2>6. Checklist hậu kiểm trước khi lên lớp / xuất bản học liệu</h2>
     <ul class="checklist">
-      <li><input type="checkbox" id="c1"><label for="c1" style="font-weight:normal;color:inherit;"><strong>Đúng nguồn lý thuyết:</strong> Các bước tổ chức hoạt động bám sát quy trình PPDH/KTDH trong tài liệu; phần bổ sung ngoài tài liệu đã gắn nhãn <code>[Mở rộng]</code>.</label></li>
+      <li><input type="checkbox" id="c1"><label for="c1" style="font-weight:normal;color:inherit;"><strong>Đúng nguồn lý thuyết:</strong> Các bước tổ chức hoạt động bám sát quy trình PPDH/KTDH và YCCĐ trong thư mục Drive; phần bổ sung ngoài tài liệu đã gắn nhãn <code>[Mở rộng]</code>.</label></li>
       <li><input type="checkbox" id="c2"><label for="c2" style="font-weight:normal;color:inherit;"><strong>Chuẩn Công văn 5512:</strong> Đủ 4 hoạt động (Khởi động – Hình thành kiến thức – Luyện tập – Vận dụng), mỗi hoạt động có Mục tiêu, Nội dung, Sản phẩm và Tổ chức thực hiện.</label></li>
-      <li><input type="checkbox" id="c3"><label for="c3" style="font-weight:normal;color:inherit;"><strong>Tích hợp Năng lực số &amp; Năng lực AI:</strong> Có chỉ báo cụ thể; hướng dẫn HS kiểm chứng thông tin AI bằng thực nghiệm/SGK, không giao tài khoản cá nhân hay dữ liệu nhạy cảm của HS cho công cụ bên ngoài.</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3" style="font-weight:normal;color:inherit;"><strong>Tích hợp Năng lực số &amp; Năng lực AI:</strong> Đúng chỉ báo theo CV 3456 và QĐ 2422; hướng dẫn HS kiểm chứng thông tin AI bằng thực nghiệm/SGK, không giao dữ liệu cá nhân của HS cho công cụ bên ngoài.</label></li>
       <li><input type="checkbox" id="c4"><label for="c4" style="font-weight:normal;color:inherit;"><strong>ESL &amp; Phân hóa 3 mức:</strong> Thuật ngữ tiếng Anh gắn ngữ cảnh khoa học; phiếu học tập tách rõ 3 mức (Hỗ trợ – Chuẩn – Mở rộng) kèm đáp án/rubric.</label></li>
       <li><input type="checkbox" id="c5"><label for="c5" style="font-weight:normal;color:inherit;"><strong>Quy chuẩn trình bày &amp; in ấn:</strong> Slide dùng font <strong>Arial</strong> hoặc <strong>Times New Roman</strong>, cỡ chữ tối thiểu <strong>24–28pt</strong>; nhãn chú thích trên phiếu học tập/hình vẽ phóng lớn rõ nét (2x–3x chữ thường).</label></li>
     </ul>
@@ -442,7 +551,7 @@ Khi người dùng gửi TÊN BÀI / NỘI DUNG BÀI HỌC / LỚP / BỘ SÁCH 
 </main>
 
 <footer>
-  Hệ thống hỗ trợ nghiên cứu PPDH &amp; thiết kế KHBD KHTN – Sinh học | Sẵn sàng triển khai trên GitHub Pages &amp; Google Sites
+  Hệ thống hỗ trợ nghiên cứu PPDH &amp; thiết kế KHBD KHTN – Sinh học | Kết nối Google Drive &amp; GitHub Pages
 </footer>
 
 <script>
@@ -456,7 +565,7 @@ Khi người dùng gửi TÊN BÀI / NỘI DUNG BÀI HỌC / LỚP / BỘ SÁCH 
     const ghiChu = document.getElementById('ghiChu').value.trim() || 'Lớp học phổ thông tiêu chuẩn, có máy chiếu, cần phiếu học tập phân hóa 3 mức.';
 
     const prompt =
-`Hãy thiết kế trọn bộ học liệu theo đúng cấu trúc 4 phần cho bài học sau:
+`Hãy đối chiếu bộ tài liệu trong thư mục Google Drive (https://drive.google.com/drive/folders/1baiNaVwKnZQNXcQl-2S7xYFk823DhAc9) và thiết kế trọn bộ học liệu theo đúng cấu trúc 4 phần cho bài học sau:
 - Tên bài: ${tenBai}
 - Lớp / Môn: ${lop}
 - Bộ sách: ${boSach}
