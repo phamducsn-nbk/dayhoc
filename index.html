@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bộ Công Cụ Nghiên Cứu PPDH &amp; Thiết Kế KHBD 5512</title>
+  <style>
+    :root {
+      --primary: #1b4965;
+      --primary-light: #e8f1f5;
+      --accent: #2a9d8f;
+      --accent-dark: #21867a;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #2c6e91);
+      color: #ffffff;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 16px;
+      opacity: 0.95;
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--primary-light);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+      display: grid;
+      gap: 24px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 22px;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      color: var(--primary);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fcfdfe;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 13px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .badge-ext {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 15px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+      font-size: 14px;
+      color: var(--primary);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+    }
+
+    button.secondary {
+      background: var(--primary);
+    }
+
+    button.secondary:hover {
+      background: #14384f;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .checklist li {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      cursor: pointer;
+    }
+
+    .note-box {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-top: 12px;
+      font-size: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>BỘ CÔNG CỤ NGHIÊN CỨU PPDH &amp; THIẾT KẾ KHBD 5512</h1>
+  <p>Tích hợp Năng lực số – Năng lực AI – Thuật ngữ ESL – Phiếu học tập phân hóa &amp; Kịch bản trình chiếu</p>
+</header>
+
+<nav>
+  <a href="#quy-trinh">1. Quy trình 3 bước</a>
+  <a href="#kho-ppdh">2. Kho PPDH &amp; KTDH</a>
+  <a href="#tao-prompt">3. Trình tạo lệnh nhập bài</a>
+  <a href="#system-prompt">4. System Prompt chuẩn</a>
+  <a href="#hau-kiem">5. Checklist hậu kiểm</a>
+</nav>
+
+<main>
+  <!-- PHẦN 1: QUY TRÌNH -->
+  <section id="quy-trinh">
+    <h2>1. Quy trình vận hành bộ công cụ (3 bước)</h2>
+    <div class="grid-2">
+      <div class="card-box">
+        <span class="badge">BƯỚC 1</span>
+        <h3>Phân tích &amp; Đối chiếu PPDH/KTDH</h3>
+        <p>Bóc tách bài học theo loại bài, quan niệm ban đầu của HS, mức độ thực nghiệm và quỹ thời gian; đối chiếu kho tư liệu để chọn <strong>1 PPDH chủ đạo + 1–2 KTDH phối hợp</strong>, kèm rủi ro và giải pháp khắc phục.</p>
+      </div>
+      <div class="card-box">
+        <span class="badge">BƯỚC 2</span>
+        <h3>Thiết kế KHBD (CV 5512) &amp; Phiếu phân hóa</h3>
+        <p>Xây dựng mục tiêu tích hợp <strong>Năng lực số, Năng lực AI, ESL</strong>; tiến trình 4 hoạt động (kèm hướng dẫn Vở thực hành nếu dùng BTNB/LĐTD); bộ phiếu học tập 3 mức (Hỗ trợ – Chuẩn – Mở rộng) và công cụ đánh giá.</p>
+      </div>
+      <div class="card-box">
+        <span class="badge">BƯỚC 3</span>
+        <h3>Cụ thể hóa Kịch bản &amp; Bài trình chiếu</h3>
+        <p>Ánh xạ từng hoạt động sang dàn slide chi tiết (12–16 slide), xác định rõ slide mở mô phỏng/AI/hoạt động nhóm, đảm bảo chuẩn <strong>Arial / Times New Roman, cỡ chữ &ge; 24–28pt</strong> và nhãn trực quan rõ nét.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN 2: KHO PPDH & KTDH -->
+  <section id="kho-ppdh">
+    <h2>2. Danh mục PPDH &amp; KTDH trong kho tư liệu nền</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Nhóm phương pháp / kỹ thuật</th>
+          <th style="width: 44%;">Nội dung từ tài liệu tham chiếu</th>
+          <th style="width: 32%;">Gợi ý áp dụng nhanh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Phương pháp dạy học (PPDH)</strong></td>
+          <td>Dạy học nhóm / hợp tác; Nghiên cứu trường hợp điển hình; Giải quyết vấn đề (4 mức); Đóng vai; Trò chơi; Dạy học theo dự án (nhỏ, trung bình, lớn); Bàn tay nặn bột (BTNB / LAMAP); Dạy học theo góc; Dạy học theo hợp đồng; Dạy học khám phá.</td>
+          <td>
+            • Bài thí nghiệm/hiện tượng: <em>BTNB / Dạy học khám phá</em>.<br>
+            • Bài đa phong cách học: <em>Dạy học theo góc</em>.<br>
+            • Chủ đề liên môn/thực tiễn: <em>Dạy học theo dự án / GQVĐ</em>.<br>
+            • Bài ôn tập, luyện tập: <em>Dạy học theo hợp đồng</em>.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Kỹ thuật dạy học (KTDH)</strong></td>
+          <td>Các mảnh ghép; Khăn trải bàn; Brainstorming; Tia chớp; XYZ; Mindmap (Lược đồ tư duy 3 mức); Chia sẻ nhóm đôi; Kipling (5W1H); KWL / KWLH; TRIAL; Bảng Quads.</td>
+          <td>
+            • Khởi động/bộc lộ quan niệm đầu: <em>KWLH, Tia chớp, Brainstorming</em>.<br>
+            • Thảo luận nhóm: <em>Khăn trải bàn, Mảnh ghép, 5W1H</em>.<br>
+            • Hệ thống hóa kiến thức: <em>Mindmap 3 mức</em>.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Công cụ đánh giá &amp; ghi chép</strong></td>
+          <td>Vở thực hành (ghi 2 màu mực, vẽ chì, đối chiếu biểu tượng ban đầu); Bảng kiểm quan sát; Sổ theo dõi dự án; Phiếu tự đánh giá &amp; đánh giá chéo; Rubric; Ma trận đề; Phiếu báo cáo thí nghiệm theo tiêu chí năng lực.</td>
+          <td>Gắn minh chứng đánh giá trực tiếp vào cuối mỗi hoạt động trong KHBD 5512 và phụ lục phiếu học tập.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note-box">
+      <strong>Quy tắc trích dẫn lý thuyết:</strong> Trợ lý AI chỉ dùng các PPDH, tiến trình và công cụ đánh giá trong kho tư liệu trên làm nền tảng. Mọi nội dung bổ sung về Năng lực số, Năng lực AI, ESL hoặc quy chuẩn slide ngoài tài liệu gốc đều được gắn nhãn <strong>[Mở rộng]</strong>.
+    </div>
+  </section>
+
+  <!-- PHẦN 3: TRÌNH TẠO LỆNH NHẬP BÀI -->
+  <section id="tao-prompt">
+    <h2>3. Trình tạo lệnh nhập bài học nhanh (gửi vào Gem / Trợ lý AI)</h2>
+    <div class="form-grid">
+      <div>
+        <label for="tenBai">Tên bài học / Chủ đề *</label>
+        <input type="text" id="tenBai" placeholder="VD: Bài 19. Tế bào thực vật và tế bào động vật">
+      </div>
+      <div>
+        <label for="lop">Lớp *</label>
+        <select id="lop">
+          <option value="Lớp 6 (KHTN)">Lớp 6 (KHTN)</option>
+          <option value="Lớp 7 (KHTN)">Lớp 7 (KHTN)</option>
+          <option value="Lớp 8 (KHTN)">Lớp 8 (KHTN)</option>
+          <option value="Lớp 9 (KHTN)">Lớp 9 (KHTN)</option>
+          <option value="Lớp 10 (Sinh học)">Lớp 10 (Sinh học)</option>
+          <option value="Lớp khác">Lớp khác</option>
+        </select>
+      </div>
+      <div>
+        <label for="boSach">Bộ sách *</label>
+        <input type="text" id="boSach" value="Kết nối tri thức với cuộc sống">
+      </div>
+      <div>
+        <label for="thoiLuong">Thời lượng *</label>
+        <input type="text" id="thoiLuong" value="2 tiết (90 phút)">
+      </div>
+      <div>
+        <label for="mucEsl">Mức độ tích hợp ESL</label>
+        <select id="mucEsl">
+          <option value="Cơ bản (5–7 thuật ngữ lõi + câu lệnh ngắn)">Cơ bản (5–7 thuật ngữ lõi + câu lệnh ngắn)</option>
+          <option value="Trung bình (8–12 thuật ngữ + hoạt động ghép đôi song ngữ)">Trung bình (8–12 thuật ngữ + hoạt động ghép đôi song ngữ)</option>
+          <option value="Nâng cao (Thuyết trình ngắn / đọc hiểu trích đoạn khoa học)">Nâng cao (Thuyết trình ngắn / đọc hiểu trích đoạn khoa học)</option>
+        </select>
+      </div>
+      <div>
+        <label for="ppdhUuTien">PPDH ưu tiên (nếu muốn chỉ định)</label>
+        <select id="ppdhUuTien">
+          <option value="Tự động đề xuất từ đối chiếu nội dung">Tự động đề xuất từ đối chiếu nội dung</option>
+          <option value="Bàn tay nặn bột (BTNB)">Bàn tay nặn bột (BTNB)</option>
+          <option value="Dạy học theo góc">Dạy học theo góc</option>
+          <option value="Dạy học theo dự án">Dạy học theo dự án</option>
+          <option value="Dạy học giải quyết vấn đề">Dạy học giải quyết vấn đề</option>
+          <option value="Dạy học theo hợp đồng">Dạy học theo hợp đồng</option>
+          <option value="Dạy học khám phá">Dạy học khám phá</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label for="ghiChu">Nội dung trọng tâm / Điều kiện lớp học (sĩ số, thiết bị, thí nghiệm, phòng máy...)</label>
+      <textarea id="ghiChu" placeholder="VD: Lớp 38 HS, có máy chiếu và Internet, HS làm việc nhóm 4-6 em, cần mô phỏng ảo và phiếu phân hóa 3 mức."></textarea>
+    </div>
+    <div class="btn-row">
+      <button type="button" onclick="taoLenh()">Tạo nội dung gửi Trợ lý AI</button>
+      <button type="button" class="secondary" onclick="copyText('outputPrompt', this)">Sao chép lệnh vừa tạo</button>
+    </div>
+    <pre id="outputPrompt">Nhấn "Tạo nội dung gửi Trợ lý AI" để xuất mẫu đầu vào chuẩn...</pre>
+  </section>
+
+  <!-- PHẦN 4: SYSTEM PROMPT CHUẨN -->
+  <section id="system-prompt">
+    <h2>4. System Prompt chuẩn để cấu hình Gem / Trợ lý AI</h2>
+    <p>Sao chép đoạn cấu hình dưới đây dán vào phần <strong>Instructions (Hướng dẫn)</strong> của Gem hoặc Trợ lý AI kèm bộ file tư liệu PPDH/KTDH:</p>
+    <pre id="sysPromptText">Bạn là Trợ lý Nghiên cứu &amp; Thiết kế Dạy học (PPDH/KTDH). Chỉ sử dụng các phương pháp, tiến trình và công cụ đánh giá có trong tài liệu đính kèm làm nền tảng lý thuyết (nếu đề xuất bổ sung ngoài tài liệu, phải gắn nhãn [Mở rộng]).
+
+Khi người dùng gửi TÊN BÀI / NỘI DUNG BÀI HỌC / LỚP / BỘ SÁCH / THỜI LƯỢNG:
+1. PHÂN TÍCH &amp; ĐỐI CHIẾU: Lập bảng đối chiếu nội dung bài với các PPDH/KTDH trong tài liệu; chọn 1 PPDH chủ đạo + 1-2 KTDH phối hợp, nêu rõ lý do chọn, rủi ro/hạn chế và cách khắc phục.
+2. KẾ HOẠCH BÀI DẠY (CV 5512): Đầy đủ Mục tiêu (ghi rõ chỉ báo Năng lực số, Năng lực AI, ESL), Thiết bị &amp; học liệu số/AI, Tiến trình 4 hoạt động (kèm Vở thực hành/ghi chú nếu dùng BTNB hoặc LĐTD), Phụ lục đánh giá.
+3. BỘ PHIẾU HỌC TẬP PHÂN HÓA: Thiết kế 3 mức (Hỗ trợ - Chuẩn - Mở rộng) + Bảng thuật ngữ ESL gắn ngữ cảnh + Đáp án/hướng dẫn chấm.
+4. KỊCH BẢN &amp; BÀI TRÌNH CHIẾU: Lập bảng slide chi tiết bám sát kịch bản dạy học (font Arial/Times New Roman, cỡ chữ slide &gt;= 24-28pt, nhãn trực quan rõ ràng, nêu rõ slide nào mở mô phỏng/AI/hoạt động nhóm).</pre>
+    <div class="btn-row">
+      <button type="button" class="secondary" onclick="copyText('sysPromptText', this)">Sao chép System Prompt</button>
+    </div>
+  </section>
+
+  <!-- PHẦN 5: CHECKLIST HẬU KIỂM -->
+  <section id="hau-kiem">
+    <h2>5. Checklist hậu kiểm trước khi lên lớp / xuất bản học liệu</h2>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1" style="font-weight:normal;color:inherit;"><strong>Đúng nguồn lý thuyết:</strong> Các bước tổ chức hoạt động bám sát quy trình PPDH/KTDH trong tài liệu; phần bổ sung ngoài tài liệu đã gắn nhãn <code>[Mở rộng]</code>.</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2" style="font-weight:normal;color:inherit;"><strong>Chuẩn Công văn 5512:</strong> Đủ 4 hoạt động (Khởi động – Hình thành kiến thức – Luyện tập – Vận dụng), mỗi hoạt động có Mục tiêu, Nội dung, Sản phẩm và Tổ chức thực hiện.</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3" style="font-weight:normal;color:inherit;"><strong>Tích hợp Năng lực số &amp; Năng lực AI:</strong> Có chỉ báo cụ thể; hướng dẫn HS kiểm chứng thông tin AI bằng thực nghiệm/SGK, không giao tài khoản cá nhân hay dữ liệu nhạy cảm của HS cho công cụ bên ngoài.</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4" style="font-weight:normal;color:inherit;"><strong>ESL &amp; Phân hóa 3 mức:</strong> Thuật ngữ tiếng Anh gắn ngữ cảnh khoa học; phiếu học tập tách rõ 3 mức (Hỗ trợ – Chuẩn – Mở rộng) kèm đáp án/rubric.</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5" style="font-weight:normal;color:inherit;"><strong>Quy chuẩn trình bày &amp; in ấn:</strong> Slide dùng font <strong>Arial</strong> hoặc <strong>Times New Roman</strong>, cỡ chữ tối thiểu <strong>24–28pt</strong>; nhãn chú thích trên phiếu học tập/hình vẽ phóng lớn rõ nét (2x–3x chữ thường).</label></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Hệ thống hỗ trợ nghiên cứu PPDH &amp; thiết kế KHBD KHTN – Sinh học | Sẵn sàng triển khai trên GitHub Pages &amp; Google Sites
+</footer>
+
+<script>
+  function taoLenh() {
+    const tenBai = document.getElementById('tenBai').value.trim() || '[Nhập tên bài học]';
+    const lop = document.getElementById('lop').value;
+    const boSach = document.getElementById('boSach').value.trim() || 'Kết nối tri thức với cuộc sống';
+    const thoiLuong = document.getElementById('thoiLuong').value.trim() || '1 tiết (45 phút)';
+    const mucEsl = document.getElementById('mucEsl').value;
+    const ppdhUuTien = document.getElementById('ppdhUuTien').value;
+    const ghiChu = document.getElementById('ghiChu').value.trim() || 'Lớp học phổ thông tiêu chuẩn, có máy chiếu, cần phiếu học tập phân hóa 3 mức.';
+
+    const prompt =
+`Hãy thiết kế trọn bộ học liệu theo đúng cấu trúc 4 phần cho bài học sau:
+- Tên bài: ${tenBai}
+- Lớp / Môn: ${lop}
+- Bộ sách: ${boSach}
+- Thời lượng: ${thoiLuong}
+- Định hướng PPDH: ${ppdhUuTien}
+- Mức độ ESL: ${mucEsl}
+- Nội dung trọng tâm & điều kiện lớp học: ${ghiChu}`;
+
+    document.getElementById('outputPrompt').textContent = prompt;
+  }
+
+  function copyText(elementId, btn) {
+    const text = document.getElementById(elementId).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const oldText = btn.textContent;
+      btn.textContent = 'Đã sao chép!';
+      setTimeout(() => { btn.textContent = oldText; }, 1800);
+    });
+  }
+</script>
+
+</body>
+</html>
