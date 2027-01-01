@@ -6,11 +6,13 @@
   <title>Bộ Công Cụ Nghiên Cứu PPDH &amp; Thiết Kế KHBD 5512</title>
   <style>
     :root {
-      --primary: #1b4965;
-      --primary-light: #e8f1f5;
-      --accent: #2a9d8f;
-      --accent-dark: #21867a;
-      --bg: #f6f8fa;
+      --primary: #0f3d5e;
+      --primary-mid: #1b5e8a;
+      --primary-light: #e6f2fa;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --gold: #f59e0b;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #475569;
@@ -28,61 +30,81 @@
       font-family: Arial, Helvetica, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       font-size: 16px;
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary), #2c6e91);
+      background: linear-gradient(125deg, #0b2e48 0%, #165a8a 48%, #0d9488 100%);
       color: #ffffff;
-      padding: 28px 20px;
+      padding: 36px 24px;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 14px rgba(11, 46, 72, 0.22);
+      border-bottom: 4px solid var(--gold);
+    }
+
+    header .tag-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
     }
 
     header h1 {
-      margin: 0 0 8px 0;
-      font-size: 28px;
-      letter-spacing: 0.3px;
+      margin: 0 0 10px 0;
+      font-size: 32px;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
     header p {
-      margin: 0;
-      font-size: 16px;
-      opacity: 0.95;
+      margin: 0 auto;
+      max-width: 1100px;
+      font-size: 18px;
+      color: #f0fdfa;
     }
 
     nav {
       background: #ffffff;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid #cbd5e1;
       position: sticky;
       top: 0;
       z-index: 100;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
+      gap: 10px;
+      padding: 12px 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
 
     nav a {
       text-decoration: none;
       color: var(--primary);
       font-weight: bold;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 15px;
-      transition: background 0.2s;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 17px;
+      transition: all 0.2s;
+      border: 1px solid transparent;
     }
 
     nav a:hover {
       background: var(--primary-light);
+      border-color: #93c5fd;
+      color: #0b2e48;
     }
 
     main {
-      max-width: 1120px;
-      margin: 24px auto;
-      padding: 0 16px 48px;
+      width: 100%;
+      max-width: 100%;
+      margin: 20px 0;
+      padding: 0 24px 48px;
       display: grid;
       gap: 24px;
     }
@@ -90,36 +112,37 @@
     section {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+      border-radius: 12px;
+      padding: 26px 28px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      width: 100%;
     }
 
     h2 {
       margin-top: 0;
       color: var(--primary);
-      font-size: 22px;
+      font-size: 23px;
       border-bottom: 2px solid var(--primary-light);
-      padding-bottom: 8px;
+      padding-bottom: 10px;
     }
 
     h3 {
       color: var(--primary);
-      font-size: 18px;
+      font-size: 19px;
       margin-bottom: 8px;
     }
 
-    .grid-2 {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
     }
 
     .card-box {
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      background: #fcfdfe;
+      border-radius: 10px;
+      padding: 18px 20px;
+      background: #f8fafc;
     }
 
     .badge {
@@ -127,27 +150,32 @@
       background: var(--primary-light);
       color: var(--primary);
       font-weight: bold;
-      font-size: 13px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-bottom: 6px;
+      font-size: 14px;
+      padding: 3px 10px;
+      border-radius: 5px;
+      margin-bottom: 8px;
     }
 
     .badge-drive {
-      background: #e0f2fe;
-      color: #0369a1;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-slide {
+      background: #ccfbf1;
+      color: #0f766e;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 15px;
+      margin-top: 14px;
+      font-size: 16px;
     }
 
     th, td {
       border: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 12px 14px;
       text-align: left;
       vertical-align: top;
     }
@@ -163,47 +191,47 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
       margin-bottom: 16px;
     }
 
     label {
       display: block;
       font-weight: bold;
-      margin-bottom: 4px;
-      font-size: 14px;
+      margin-bottom: 6px;
+      font-size: 15px;
       color: var(--primary);
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 10px;
+      padding: 11px 12px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 7px;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 15px;
+      font-size: 16px;
     }
 
     textarea {
-      min-height: 90px;
+      min-height: 95px;
       resize: vertical;
     }
 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 12px;
+      margin-top: 12px;
     }
 
     button, .btn-link {
       background: var(--accent);
       color: #ffffff;
       border: none;
-      padding: 10px 18px;
-      border-radius: 6px;
-      font-size: 15px;
+      padding: 11px 20px;
+      border-radius: 7px;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
       text-decoration: none;
@@ -219,7 +247,7 @@
     }
 
     button.secondary:hover, .btn-link.secondary:hover {
-      background: #14384f;
+      background: #0b2e48;
     }
 
     .drive-banner {
@@ -229,9 +257,9 @@
       justify-content: space-between;
       gap: 14px;
       background: var(--primary-light);
-      border: 1px solid #b6d4e4;
-      border-radius: 8px;
-      padding: 16px 18px;
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      padding: 18px 20px;
       margin-bottom: 16px;
     }
 
@@ -264,13 +292,13 @@
     pre {
       background: #0f172a;
       color: #f8fafc;
-      padding: 16px;
+      padding: 18px;
       border-radius: 8px;
       overflow-x: auto;
       white-space: pre-wrap;
       font-family: Consolas, Monaco, monospace;
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 15px;
+      line-height: 1.55;
     }
 
     .checklist {
@@ -280,16 +308,17 @@
     }
 
     .checklist li {
-      padding: 8px 10px;
+      padding: 10px 12px;
       border-bottom: 1px solid #e2e8f0;
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
+      font-size: 16px;
     }
 
     .checklist input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       margin-top: 3px;
       cursor: pointer;
     }
@@ -297,17 +326,17 @@
     .note-box {
       background: var(--warn-bg);
       border-left: 4px solid var(--warn-border);
-      padding: 12px 16px;
+      padding: 14px 18px;
       border-radius: 6px;
-      margin-top: 12px;
-      font-size: 15px;
+      margin-top: 14px;
+      font-size: 16px;
     }
 
     footer {
       text-align: center;
-      padding: 20px;
+      padding: 22px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 15px;
       border-top: 1px solid var(--border);
       background: #ffffff;
     }
@@ -316,24 +345,26 @@
 <body>
 
 <header>
+  <div class="tag-top">HỆ THỐNG NGHIÊN CỨU &amp; THIẾT KẾ DẠY HỌC HIỆN ĐẠI</div>
   <h1>BỘ CÔNG CỤ NGHIÊN CỨU PPDH &amp; THIẾT KẾ KHBD 5512</h1>
-  <p>Tích hợp Năng lực số – Năng lực AI – Thuật ngữ ESL – Phiếu học tập phân hóa &amp; Kịch bản trình chiếu</p>
+  <p>Tích hợp Năng lực số (CV 3456) – Năng lực AI (QĐ 2422) – Thuật ngữ ESL – Phiếu phân hóa &amp; Bài trình chiếu</p>
 </header>
 
 <nav>
   <a href="#quy-trinh">1. Quy trình 3 bước</a>
   <a href="#kho-drive">2. Kho tư liệu Google Drive</a>
   <a href="#kho-ppdh">3. Khung PPDH &amp; KTDH</a>
-  <a href="#tao-prompt">4. Trình tạo lệnh nhập bài</a>
-  <a href="#system-prompt">5. System Prompt chuẩn</a>
-  <a href="#hau-kiem">6. Checklist hậu kiểm</a>
+  <a href="#thiet-ke-slide">4. Thiết kế Slide trình chiếu</a>
+  <a href="#tao-prompt">5. Trình tạo lệnh nhập bài</a>
+  <a href="#system-prompt">6. System Prompt chuẩn</a>
+  <a href="#hau-kiem">7. Checklist hậu kiểm</a>
 </nav>
 
 <main>
   <!-- PHẦN 1: QUY TRÌNH -->
   <section id="quy-trinh">
     <h2>1. Quy trình vận hành bộ công cụ (3 bước)</h2>
-    <div class="grid-2">
+    <div class="grid-3">
       <div class="card-box">
         <span class="badge">BƯỚC 1</span>
         <h3>Phân tích &amp; Đối chiếu PPDH/KTDH</h3>
@@ -347,7 +378,7 @@
       <div class="card-box">
         <span class="badge">BƯỚC 3</span>
         <h3>Cụ thể hóa Kịch bản &amp; Bài trình chiếu</h3>
-        <p>Ánh xạ từng hoạt động sang dàn slide chi tiết (12–16 slide), xác định rõ slide mở mô phỏng/AI/hoạt động nhóm, đảm bảo chuẩn <strong>Arial / Times New Roman, cỡ chữ &ge; 24–28pt</strong> và nhãn trực quan rõ nét.</p>
+        <p>Ánh xạ từng hoạt động của KHBD 5512 sang dàn slide chi tiết (12–16 slide), xác định rõ slide mở mô phỏng/AI/hoạt động nhóm, đảm bảo chuẩn <strong>Arial / Times New Roman, cỡ chữ &ge; 24–28pt</strong> và nhãn trực quan rõ nét.</p>
       </div>
     </div>
   </section>
@@ -358,8 +389,8 @@
     <div class="drive-banner">
       <div>
         <span class="badge badge-drive">KẾT NỐI GOOGLE DRIVE</span>
-        <div style="font-weight:bold;font-size:17px;color:var(--primary);margin-top:2px;">Thư mục Tư liệu PPDH, KHBD 5512, NLS, AI &amp; ESL</div>
-        <div style="font-size:14px;color:var(--muted);">Trợ lý Gemini đã đồng bộ thư mục này để đối chiếu trực tiếp khi thiết kế bài dạy.</div>
+        <div style="font-weight:bold;font-size:18px;color:var(--primary);margin-top:2px;">Thư mục Tư liệu PPDH, KHBD 5512, NLS, AI &amp; ESL</div>
+        <div style="font-size:15px;color:var(--muted);">Trợ lý Gemini đã đồng bộ thư mục này để đối chiếu trực tiếp khi thiết kế bài dạy và slide.</div>
       </div>
       <div class="btn-row" style="margin-top:0;">
         <a class="btn-link" href="https://drive.google.com/drive/folders/1baiNaVwKnZQNXcQl-2S7xYFk823DhAc9?usp=sharing" target="_blank" rel="noopener noreferrer">Mở thư mục Google Drive</a>
@@ -462,9 +493,89 @@
     </div>
   </section>
 
-  <!-- PHẦN 4: TRÌNH TẠO LỆNH NHẬP BÀI -->
+  <!-- PHẦN 4: THIẾT KẾ SLIDE TRÌNH CHIẾU SAU KHI CÓ KHBD -->
+  <section id="thiet-ke-slide">
+    <h2>4. Cụ thể hóa Kịch bản &amp; Thiết kế Slide trình chiếu (Sau khi có KHBD 5512)</h2>
+    <p>Sau khi hoàn thiện Kế hoạch bài dạy (CV 5512), hệ thống ánh xạ trực tiếp 4 hoạt động dạy học thành <strong>kịch bản bài trình chiếu (12–16 slide)</strong> và có thể xuất thẳng thành tệp trình chiếu hoặc nội dung dán vào PowerPoint / Canva / Google Slides.</p>
+
+    <div class="grid-3">
+      <div class="card-box">
+        <span class="badge badge-slide">QUY CHUẨN HIỂN THỊ</span>
+        <h3>Định dạng &amp; Kiểu chữ</h3>
+        <p>• Font chữ chuẩn: <strong>Arial</strong> hoặc <strong>Times New Roman</strong>.<br>
+           • Cỡ chữ nội dung slide: tối thiểu <strong>24–28pt</strong> (tiêu đề 32–40pt), nhãn sơ đồ/hình ảnh rõ nét.<br>
+           • Mỗi slide tối đa 3–4 ý ngắn gọn, ưu tiên sơ đồ, bảng đối chiếu và hình trực quan.</p>
+      </div>
+      <div class="card-box">
+        <span class="badge badge-slide">TÍCH HỢP SỐ – AI – ESL</span>
+        <h3>Điểm chạm tương tác trên Slide</h3>
+        <p>• Đánh dấu rõ slide nào mở <strong>thí nghiệm ảo / mô phỏng</strong> (PhET, web lab).<br>
+           • Gắn khung <strong>từ khóa ESL song ngữ</strong> ngay tại hoạt động hình thành kiến thức.<br>
+           • Chỉ rõ slide giao nhiệm vụ <strong>AI-check / thảo luận nhóm</strong> và đồng hồ đếm ngược.</p>
+      </div>
+      <div class="card-box">
+        <span class="badge badge-slide">CẤU TRÚC DÀN SLIDE</span>
+        <h3>Ánh xạ 1–1 từ KHBD 5512</h3>
+        <p>• <strong>Slide 1–2:</strong> Tên bài, Mục tiêu (YCCĐ, NLS, AI), Từ khóa ESL.<br>
+           • <strong>Slide 3–4:</strong> Hoạt động 1 – Khởi động / Tình huống xuất phát.<br>
+           • <strong>Slide 5–10:</strong> Hoạt động 2 – Khám phá, thí nghiệm, hợp thức hóa kiến thức.<br>
+           • <strong>Slide 11–14:</strong> Hoạt động 3 &amp; 4 – Luyện tập phân hóa, Vận dụng &amp; Dặn dò.</p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 14%;">Slide</th>
+          <th style="width: 24%;">Hoạt động 5512 tương ứng</th>
+          <th style="width: 36%;">Nội dung hiển thị trên màn chiếu (Cỡ chữ &ge; 24–28pt)</th>
+          <th style="width: 26%;">Thao tác GV / Học liệu số &amp; AI / ESL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Slide 1–2</strong></td>
+          <td>Mở đầu &amp; Mục tiêu bài học</td>
+          <td>Tên bài học, câu hỏi dẫn nhập lớn, 3–4 mục tiêu cốt lõi và bảng từ khóa ESL trọng tâm.</td>
+          <td>GV giới thiệu mục tiêu bài học; HS đọc nhanh thuật ngữ ESL kèm phiên âm.</td>
+        </tr>
+        <tr>
+          <td><strong>Slide 3–4</strong></td>
+          <td>Hoạt động 1: Xác định vấn đề / Khởi động</td>
+          <td>Tình huống xuất phát / hình ảnh mâu thuẫn nhận thức / bảng KWL hoặc câu hỏi Tia chớp.</td>
+          <td>HS ghi biểu tượng ban đầu vào Vở thực hành (mực 1) hoặc trả lời nhanh.</td>
+        </tr>
+        <tr>
+          <td><strong>Slide 5–10</strong></td>
+          <td>Hoạt động 2: Hình thành kiến thức mới</td>
+          <td>Nhiệm vụ các nhóm/góc; quy trình thí nghiệm/quan sát; sơ đồ hợp thức hóa kiến thức (Mindmap).</td>
+          <td>Mở mô phỏng/video thí nghiệm; chia nhóm theo phiếu phân hóa; HS đối chiếu phản hồi AI với SGK.</td>
+        </tr>
+        <tr>
+          <td><strong>Slide 11–12</strong></td>
+          <td>Hoạt động 3: Luyện tập</td>
+          <td>Hệ thống câu hỏi/bài tập 3 mức độ (Hỗ trợ – Chuẩn – Mở rộng) và đáp án đối chiếu nhanh.</td>
+          <td>Tổ chức trò chơi/Quizizz hoặc thảo luận nhóm đôi; chiếu đáp án chuẩn hóa.</td>
+        </tr>
+        <tr>
+          <td><strong>Slide 13–14</strong></td>
+          <td>Hoạt động 4: Vận dụng &amp; Tổng kết</td>
+          <td>Tình huống thực tiễn/dự án nhỏ tại nhà, tiêu chí Rubric sản phẩm và sơ đồ tổng kết bài.</td>
+          <td>Giao nhiệm vụ qua Google Classroom/hệ thống tự học; lưu ý an toàn số &amp; AI.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="btn-row">
+      <button type="button" onclick="taoLenhSlide()">Tạo lệnh yêu cầu xuất Slide chi tiết từ KHBD vừa soạn</button>
+      <button type="button" class="secondary" onclick="copyText('outputSlidePrompt', this)">Sao chép lệnh tạo Slide</button>
+    </div>
+    <pre id="outputSlidePrompt">Dựa trên Kế hoạch bài dạy (CV 5512) vừa thiết kế ở trên, hãy cụ thể hóa thành kịch bản bài trình chiếu chi tiết (12–16 slide) theo bảng gồm các cột: [Số Slide | Hoạt động 5512 | Tiêu đề &amp; Nội dung hiển thị (font Arial/Times New Roman, cỡ chữ >= 24–28pt, ngắn gọn 3–4 ý) | Thuật ngữ ESL trên slide | Thao tác GV – Mô phỏng số / Công cụ AI – Thời lượng]. Sau đó tạo sẵn nội dung từng slide để tôi đưa trực tiếp vào PowerPoint / Canva / Google Slides.</pre>
+  </section>
+
+  <!-- PHẦN 5: TRÌNH TẠO LỆNH NHẬP BÀI -->
   <section id="tao-prompt">
-    <h2>4. Trình tạo lệnh nhập bài học nhanh (gửi vào Gem / Trợ lý AI)</h2>
+    <h2>5. Trình tạo lệnh nhập bài học nhanh (gửi vào Gem / Trợ lý AI)</h2>
     <div class="form-grid">
       <div>
         <label for="tenBai">Tên bài học / Chủ đề *</label>
@@ -512,7 +623,7 @@
     </div>
     <div>
       <label for="ghiChu">Nội dung trọng tâm / Điều kiện lớp học (sĩ số, thiết bị, thí nghiệm, phòng máy...)</label>
-      <textarea id="ghiChu" placeholder="VD: Lớp 38 HS, có máy chiếu và Internet, HS làm việc nhóm 4-6 em, cần mô phỏng ảo và phiếu phân hóa 3 mức."></textarea>
+      <textarea id="ghiChu" placeholder="VD: Lớp 38 HS, có máy chiếu và Internet, HS làm việc nhóm 4-6 em, cần mô phỏng ảo, phiếu phân hóa 3 mức và dàn slide 14 trang."></textarea>
     </div>
     <div class="btn-row">
       <button type="button" onclick="taoLenh()">Tạo nội dung gửi Trợ lý AI</button>
@@ -521,9 +632,9 @@
     <pre id="outputPrompt">Nhấn "Tạo nội dung gửi Trợ lý AI" để xuất mẫu đầu vào chuẩn...</pre>
   </section>
 
-  <!-- PHẦN 5: SYSTEM PROMPT CHUẨN -->
+  <!-- PHẦN 6: SYSTEM PROMPT CHUẨN -->
   <section id="system-prompt">
-    <h2>5. System Prompt chuẩn để cấu hình Gem / Trợ lý AI</h2>
+    <h2>6. System Prompt chuẩn để cấu hình Gem / Trợ lý AI</h2>
     <p>Sao chép đoạn cấu hình dưới đây dán vào phần <strong>Instructions (Hướng dẫn)</strong> của Gem hoặc Trợ lý AI kèm bộ file tư liệu PPDH/KTDH từ thư mục Drive:</p>
     <pre id="sysPromptText">Bạn là Trợ lý Nghiên cứu &amp; Thiết kế Dạy học (PPDH/KTDH). Chỉ sử dụng các phương pháp, tiến trình, khung YCCĐ, Năng lực số (CV 3456), Năng lực AI (QĐ 2422), phân hóa, ESL và công cụ đánh giá có trong thư mục tài liệu đính kèm (https://drive.google.com/drive/folders/1baiNaVwKnZQNXcQl-2S7xYFk823DhAc9) làm nền tảng lý thuyết (nếu đề xuất bổ sung ngoài tài liệu, phải gắn nhãn [Mở rộng]).
 
@@ -531,21 +642,21 @@ Khi người dùng gửi TÊN BÀI / NỘI DUNG BÀI HỌC / LỚP / BỘ SÁCH 
 1. PHÂN TÍCH &amp; ĐỐI CHIẾU: Lập bảng đối chiếu nội dung bài với các PPDH/KTDH trong tài liệu; chọn 1 PPDH chủ đạo + 1-2 KTDH phối hợp, nêu rõ lý do chọn, rủi ro/hạn chế và cách khắc phục.
 2. KẾ HOẠCH BÀI DẠY (CV 5512): Đầy đủ Mục tiêu (đối chiếu YCCĐ môn học, ghi rõ chỉ báo Năng lực số, Năng lực AI, ESL), Thiết bị &amp; học liệu số/AI, Tiến trình 4 hoạt động (kèm Vở thực hành/ghi chú nếu dùng BTNB hoặc LĐTD), Phụ lục đánh giá.
 3. BỘ PHIẾU HỌC TẬP PHÂN HÓA: Thiết kế 3 mức (Hỗ trợ - Chuẩn - Mở rộng) + Bảng thuật ngữ ESL gắn ngữ cảnh + Đáp án/hướng dẫn chấm.
-4. KỊCH BẢN &amp; BÀI TRÌNH CHIẾU: Lập bảng slide chi tiết bám sát kịch bản dạy học (font Arial/Times New Roman, cỡ chữ slide &gt;= 24-28pt, nhãn trực quan rõ ràng, nêu rõ slide nào mở mô phỏng/AI/hoạt động nhóm).</pre>
+4. KỊCH BẢN &amp; BÀI TRÌNH CHIẾU: Lập bảng slide chi tiết (12–16 slide) ánh xạ 1-1 từ KHBD 5512 (font Arial/Times New Roman, cỡ chữ slide &gt;= 24-28pt, nhãn trực quan rõ ràng, nêu rõ slide nào mở mô phỏng/AI/hoạt động nhóm và nội dung chữ từng slide).</pre>
     <div class="btn-row">
       <button type="button" class="secondary" onclick="copyText('sysPromptText', this)">Sao chép System Prompt</button>
     </div>
   </section>
 
-  <!-- PHẦN 6: CHECKLIST HẬU KIỂM -->
+  <!-- PHẦN 7: CHECKLIST HẬU KIỂM -->
   <section id="hau-kiem">
-    <h2>6. Checklist hậu kiểm trước khi lên lớp / xuất bản học liệu</h2>
+    <h2>7. Checklist hậu kiểm trước khi lên lớp / xuất bản học liệu</h2>
     <ul class="checklist">
       <li><input type="checkbox" id="c1"><label for="c1" style="font-weight:normal;color:inherit;"><strong>Đúng nguồn lý thuyết:</strong> Các bước tổ chức hoạt động bám sát quy trình PPDH/KTDH và YCCĐ trong thư mục Drive; phần bổ sung ngoài tài liệu đã gắn nhãn <code>[Mở rộng]</code>.</label></li>
       <li><input type="checkbox" id="c2"><label for="c2" style="font-weight:normal;color:inherit;"><strong>Chuẩn Công văn 5512:</strong> Đủ 4 hoạt động (Khởi động – Hình thành kiến thức – Luyện tập – Vận dụng), mỗi hoạt động có Mục tiêu, Nội dung, Sản phẩm và Tổ chức thực hiện.</label></li>
       <li><input type="checkbox" id="c3"><label for="c3" style="font-weight:normal;color:inherit;"><strong>Tích hợp Năng lực số &amp; Năng lực AI:</strong> Đúng chỉ báo theo CV 3456 và QĐ 2422; hướng dẫn HS kiểm chứng thông tin AI bằng thực nghiệm/SGK, không giao dữ liệu cá nhân của HS cho công cụ bên ngoài.</label></li>
       <li><input type="checkbox" id="c4"><label for="c4" style="font-weight:normal;color:inherit;"><strong>ESL &amp; Phân hóa 3 mức:</strong> Thuật ngữ tiếng Anh gắn ngữ cảnh khoa học; phiếu học tập tách rõ 3 mức (Hỗ trợ – Chuẩn – Mở rộng) kèm đáp án/rubric.</label></li>
-      <li><input type="checkbox" id="c5"><label for="c5" style="font-weight:normal;color:inherit;"><strong>Quy chuẩn trình bày &amp; in ấn:</strong> Slide dùng font <strong>Arial</strong> hoặc <strong>Times New Roman</strong>, cỡ chữ tối thiểu <strong>24–28pt</strong>; nhãn chú thích trên phiếu học tập/hình vẽ phóng lớn rõ nét (2x–3x chữ thường).</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5" style="font-weight:normal;color:inherit;"><strong>Quy chuẩn Slide &amp; Phiếu in ấn:</strong> Slide đủ 4 hoạt động của KHBD, dùng font <strong>Arial</strong> hoặc <strong>Times New Roman</strong>, cỡ chữ tối thiểu <strong>24–28pt</strong>; nhãn chú thích trên phiếu học tập/hình vẽ phóng lớn rõ nét (2x–3x chữ thường).</label></li>
     </ul>
   </section>
 </main>
@@ -562,10 +673,10 @@ Khi người dùng gửi TÊN BÀI / NỘI DUNG BÀI HỌC / LỚP / BỘ SÁCH 
     const thoiLuong = document.getElementById('thoiLuong').value.trim() || '1 tiết (45 phút)';
     const mucEsl = document.getElementById('mucEsl').value;
     const ppdhUuTien = document.getElementById('ppdhUuTien').value;
-    const ghiChu = document.getElementById('ghiChu').value.trim() || 'Lớp học phổ thông tiêu chuẩn, có máy chiếu, cần phiếu học tập phân hóa 3 mức.';
+    const ghiChu = document.getElementById('ghiChu').value.trim() || 'Lớp học phổ thông tiêu chuẩn, có máy chiếu, cần phiếu học tập phân hóa 3 mức và kịch bản slide 12-16 trang.';
 
     const prompt =
-`Hãy đối chiếu bộ tài liệu trong thư mục Google Drive (https://drive.google.com/drive/folders/1baiNaVwKnZQNXcQl-2S7xYFk823DhAc9) và thiết kế trọn bộ học liệu theo đúng cấu trúc 4 phần cho bài học sau:
+`Hãy đối chiếu bộ tài liệu trong thư mục Google Drive (https://drive.google.com/drive/folders/1baiNaVwKnZQNXcQl-2S7xYFk823DhAc9) và thiết kế trọn bộ học liệu theo đúng cấu trúc 4 phần (bao gồm đầy đủ Phần 4: Kịch bản & Nội dung từng Slide trình chiếu) cho bài học sau:
 - Tên bài: ${tenBai}
 - Lớp / Môn: ${lop}
 - Bộ sách: ${boSach}
@@ -575,6 +686,14 @@ Khi người dùng gửi TÊN BÀI / NỘI DUNG BÀI HỌC / LỚP / BỘ SÁCH 
 - Nội dung trọng tâm & điều kiện lớp học: ${ghiChu}`;
 
     document.getElementById('outputPrompt').textContent = prompt;
+  }
+
+  function taoLenhSlide() {
+    const tenBai = document.getElementById('tenBai').value.trim() || 'bài học vừa thiết kế';
+    const promptSlide =
+`Dựa trên Kế hoạch bài dạy (CV 5512) của bài "${tenBai}" vừa thiết kế ở trên, hãy cụ thể hóa thành kịch bản bài trình chiếu chi tiết (12–16 slide) theo bảng gồm các cột: [Số Slide | Hoạt động 5512 | Tiêu đề & Nội dung hiển thị (font Arial/Times New Roman, cỡ chữ >= 24–28pt, ngắn gọn 3–4 ý) | Thuật ngữ ESL trên slide | Thao tác GV – Mô phỏng số / Công cụ AI – Thời lượng]. Sau đó xuất nội dung chi tiết từng slide để tôi đưa trực tiếp vào PowerPoint / Canva / Google Slides.`;
+
+    document.getElementById('outputSlidePrompt').textContent = promptSlide;
   }
 
   function copyText(elementId, btn) {
